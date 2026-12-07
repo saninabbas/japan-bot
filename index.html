@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japan VFS Visa Appointment Platform | Enterprise Client &amp; Automation Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">BE</div>
+        <div>
+          <h2>Japan VFS Hub</h2>
+          <p class="brand-sub">Visa Operations Hub</p>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation">×</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">CORE PLATFORM</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h7v9H3zm11 0h7v5h-7zm0 9h7v9h-7zM3 16h7v5H3z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="clients">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+          <span>Client Management</span>
+          <span class="nav-badge" id="badge-total-clients">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="calendar">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Appointment Calendar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="monitoring">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Release Monitor</span>
+          <span class="nav-pill-pulse">25th</span>
+        </button>
+
+        <div class="nav-section-label">AUTOMATION &amp; SESSIONS</div>
+        <button type="button" class="nav-item" data-view="sessions">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Multi-Client Sessions</span>
+        </button>
+        <button type="button" class="nav-item" data-view="otp">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span>OTP Verification Center</span>
+          <span class="nav-badge warn" id="badge-otp-pending" style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="documents">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Document Vault</span>
+        </button>
+
+        <div class="nav-section-label">GOVERNANCE &amp; AUDIT</div>
+        <button type="button" class="nav-item" data-view="audit">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Activity &amp; Audit Logs</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings &amp; Portal Config</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <p class="user-name">Administrator</p>
+          <p class="user-role">Full Access Role</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="header-title-row">
+            <button type="button" class="mobile-menu-btn" id="mobile-nav-toggle" aria-label="Open navigation">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <h1 id="page-title">Dashboard Overview</h1>
+              <p id="page-subtitle">Real-time application tracking, slot availability, and assisted automation</p>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="btn btn-outline btn-sm header-pill-btn header-proxy-pill" id="header-proxy-pill" title="Decodo Proxy ON/OFF Status (Click to turn OFF or open Settings)">
+            <span class="proxy-pill-dot" id="header-proxy-dot"></span>
+            <span id="header-proxy-label">Proxy: OFF</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm header-pill-btn" id="header-portal-btn" title="VFS Japan Portal Login Credentials">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span id="header-portal-user">VFS Login</span>
+          </button>
+          <div class="release-countdown-pill" id="header-countdown-pill" title="Next Portal Release Countdown">
+            <span class="pulse-dot"></span>
+            <span>Next Release: <strong id="header-countdown-text">Calculating...</strong></span>
+          </div>
+          <span class="system-status-pill" id="system-connection-pill"><span class="dot-green"></span> System Connected</span>
+          <a class="external-portal-btn" href="https://visa.vfsglobal.com/pak/en/jpn/login" target="_blank" rel="noopener">Official Portal ↗</a>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content-body">
+        <div id="verification-banner" class="verification-banner" style="display:none;"></div>
+
+        <!-- ================= VIEW 1: DASHBOARD ================= -->
+        <section class="view-panel active" id="view-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon bg-blue">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Total Clients</span>
+                <h3 class="stat-val" id="stat-total-clients">--</h3>
+                <span class="stat-sub">Active managed profiles</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-amber">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Pending Applications</span>
+                <h3 class="stat-val text-amber" id="stat-pending-apps">--</h3>
+                <span class="stat-sub">Dossier in preparation</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-green">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Ready for Booking</span>
+                <h3 class="stat-val text-green" id="stat-ready-booking">--</h3>
+                <span class="stat-sub">Verified &amp; complete</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Appointments Confirmed</span>
+                <h3 class="stat-val text-emerald" id="stat-confirmed-apps">--</h3>
+                <span class="stat-sub">Booked on portal</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-rose">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">OTP Verification Pending</span>
+                <h3 class="stat-val text-rose" id="stat-otp-pending">--</h3>
+                <span class="stat-sub">Awaiting manual code</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-amber">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">CAPTCHA Pending</span>
+                <h3 class="stat-val text-amber" id="stat-captcha-pending">0</h3>
+                <span class="stat-sub">Awaiting manual solve</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-blue">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Active Sessions</span>
+                <h3 class="stat-val text-blue" id="stat-active-sessions">0</h3>
+                <span class="stat-sub">Running &amp; in progress</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-rose">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Disconnected / Failed</span>
+                <h3 class="stat-val text-rose" id="stat-failed-sessions">0</h3>
+                <span class="stat-sub">Auto-recovery ready</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon bg-purple">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="stat-meta">
+                <span class="stat-label">Incomplete Documents</span>
+                <h3 class="stat-val text-purple" id="stat-incomplete-docs">--</h3>
+                <span class="stat-sub">Missing required scans</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2col">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Confirmed &amp; Upcoming Appointments</h3>
+                  <p class="muted">Clients with scheduled interview dates</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-nav-target="calendar">View Calendar</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date &amp; Time</th>
+                      <th>Client Name</th>
+                      <th>Passport</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-upcoming-tbody">
+                    <tr><td colspan="5" class="text-center muted">Loading appointments...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Application Pipeline Distribution</h3>
+                  <p class="muted">Live status of all managed client dossiers</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-nav-target="clients">Manage Clients</button>
+              </div>
+              <div class="pipeline-list" id="dash-pipeline-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: CLIENT MANAGEMENT ================= -->
+        <section class="view-panel" id="view-clients">
+          <div class="card">
+            <div class="card-head filter-head">
+              <div class="search-filter-row">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="client-search-input" placeholder="Search by name, passport, ID, email...">
+                </div>
+                <select id="client-status-filter" class="form-select">
+                  <option value="ALL">All Application Statuses</option>
+                  <option value="Ready">Ready</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                </select>
+                <select id="client-category-filter" class="form-select">
+                  <option value="ALL">All Visa Categories</option>
+                  <option value="Temporary Visitor - Tourism (Sightseeing)">Temporary Visitor - Tourism (Sightseeing)</option>
+                  <option value="Temporary Visitor - Visiting Relatives / Friends">Temporary Visitor - Visiting Relatives / Friends</option>
+                  <option value="Temporary Visitor - Business">Temporary Visitor - Business</option>
+                  <option value="Long-Term Stay (COE) - Work / Employment">Long-Term Stay (COE) - Work / Employment</option>
+                  <option value="Long-Term Stay (COE) - Student">Long-Term Stay (COE) - Student</option>
+                  <option value="Long-Term Stay (COE) - Dependent / Spouse / Family">Long-Term Stay (COE) - Dependent / Spouse / Family</option>
+                  <option value="Long-Term Stay (COE) - Other">Long-Term Stay (COE) - Other</option>
+                  <option value="Transit Visa">Transit Visa</option>
+                  <option value="Official / Diplomatic">Official / Diplomatic</option>
+                  <option value="Medical Stay">Medical Stay</option>
+                  <option value="Premium Lounge (optional service at an additional charge)">Premium Lounge (optional service at an additional charge)</option>
+                  <option value="Prime Time (optional service at an additional charge)">Prime Time (optional service at an additional charge)</option>
+                </select>
+              </div>
+
+              <div class="action-btn-group">
+                <button type="button" class="btn btn-danger btn-sm" id="btn-delete-selected" style="display: none; background: #fee2e2; color: #dc2626; border-color: #fca5a5; font-weight: 600;">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                  Delete Selected (<span id="selected-clients-count">0</span>)
+                </button>
+                <button type="button" class="btn btn-outline btn-sm text-rose" id="btn-clear-all-clients" style="color: #dc2626; border-color: #fca5a5;" title="Remove all client records">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                  Clear All Clients
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-seed-sample-clients" title="Load test demo clients">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  Reset Sample
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-export-clients-csv">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export CSV
+                </button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Import CSV
+                  <input type="file" id="client-csv-file" accept=".csv" style="display:none;">
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-client">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Client
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table clients-table mobile-card-table">
+                <thead>
+                  <tr>
+                    <th style="width: 36px; text-align: center;">
+                      <input type="checkbox" id="select-all-clients-chk" title="Select all clients" style="cursor: pointer; width: 16px; height: 16px;">
+                    </th>
+                    <th>#</th>
+                    <th>Client ID</th>
+                    <th>Full Legal Name</th>
+                    <th>Passport</th>
+                    <th>Nationality</th>
+                    <th>Visa Category</th>
+                    <th>Docs</th>
+                    <th>Status</th>
+                    <th>Session</th>
+                    <th>PK IP / Proxy</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-table-tbody">
+                  <tr><td colspan="12" class="text-center muted">Loading clients list...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 3: APPOINTMENT CALENDAR ================= -->
+        <section class="view-panel" id="view-calendar">
+          <div class="calendar-layout">
+            <div class="card calendar-main-card">
+              <div class="card-head filter-head">
+                <div class="cal-nav-row">
+                  <div class="cal-month-switcher">
+                    <button type="button" class="btn btn-outline btn-sm" id="cal-prev-month" title="Previous month">‹</button>
+                    <h3 id="cal-month-title">December 2026</h3>
+                    <button type="button" class="btn btn-outline btn-sm" id="cal-next-month" title="Next month">›</button>
+                  </div>
+                  <div class="cal-legend">
+                    <span class="legend-item"><span class="badge-dot dot-available"></span> Available</span>
+                    <span class="legend-item"><span class="badge-dot dot-booked"></span> Booked</span>
+                    <span class="legend-item"><span class="badge-dot dot-unavailable"></span> Unavailable</span>
+                    <span class="legend-item"><span class="badge-dot dot-pending"></span> Pending</span>
+                    <span class="legend-item"><span class="badge-dot dot-selected"></span> Selected</span>
+                  </div>
+                </div>
+                <div class="cal-controls">
+                  <select id="cal-category-filter" class="form-select form-select-sm">
+                    <option value="ALL">All Categories</option>
+                    <option value="Temporary Visitor - Tourism (Sightseeing)">Temporary Visitor - Tourism (Sightseeing)</option>
+                    <option value="Temporary Visitor - Visiting Relatives / Friends">Temporary Visitor - Visiting Relatives / Friends</option>
+                    <option value="Temporary Visitor - Business">Temporary Visitor - Business</option>
+                    <option value="Long-Term Stay (COE) - Work / Employment">Long-Term Stay (COE) - Work / Employment</option>
+                    <option value="Long-Term Stay (COE) - Student">Long-Term Stay (COE) - Student</option>
+                    <option value="Long-Term Stay (COE) - Dependent / Spouse / Family">Long-Term Stay (COE) - Dependent / Spouse / Family</option>
+                    <option value="Long-Term Stay (COE) - Other">Long-Term Stay (COE) - Other</option>
+                    <option value="Transit Visa">Transit Visa</option>
+                    <option value="Official / Diplomatic">Official / Diplomatic</option>
+                    <option value="Medical Stay">Medical Stay</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="month-calendar-grid" id="month-grid"></div>
+            </div>
+
+            <div class="card calendar-sidebar-card">
+              <div class="card-head">
+                <div>
+                  <h3 id="selected-date-title">Appointment Slots</h3>
+                  <p class="muted" id="selected-date-sub">Select a date to view available time slots</p>
+                </div>
+              </div>
+              <div class="slots-list" id="date-slots-container">
+                <p class="muted text-center" style="margin-top:2rem;">Click on any date on the calendar to view or reserve available time slots.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 4: RELEASE MONITORING ================= -->
+        <section class="view-panel" id="view-monitoring">
+          <div class="monitor-grid">
+            <div class="card monitor-hero-card">
+              <div class="monitor-hero-content">
+                <span class="tag tag-accent">MONTHLY RELEASE WATCH</span>
+                <h2>Next Portal Slot Release Countdown</h2>
+                <p class="muted">Appointments for the upcoming month are typically released around the 25th and remain open for only 2–3 hours. Keep this dashboard active for automated alert monitoring.</p>
+
+                <div class="countdown-display-grid">
+                  <div class="countdown-box"><span class="count-num" id="count-days">--</span><span class="count-unit">DAYS</span></div>
+                  <div class="countdown-box"><span class="count-num" id="count-hours">--</span><span class="count-unit">HOURS</span></div>
+                  <div class="countdown-box"><span class="count-num" id="count-minutes">--</span><span class="count-unit">MINUTES</span></div>
+                  <div class="countdown-box"><span class="count-num" id="count-seconds">--</span><span class="count-unit">SECONDS</span></div>
+                </div>
+
+                <div class="monitor-details-row">
+                  <div><strong>Release Target:</strong> <span id="monitor-target-date">25th of month (10:00 AM CET)</span></div>
+                  <div><strong>Portal Health:</strong> <span class="text-green" id="monitor-health-text">● Responsive</span></div>
+                  <div><strong>Available Slots:</strong> <span id="monitor-available-count">-- slots detected</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Release Configuration</h3>
+                  <p class="muted">Tune release timing parameters</p>
+                </div>
+              </div>
+              <form id="monitor-settings-form" class="card-form-body">
+                <div class="form-group">
+                  <label for="cfg-release-day">Monthly Release Day</label>
+                  <input type="number" class="form-control" id="cfg-release-day" min="1" max="31" value="25">
+                </div>
+                <div class="form-group">
+                  <label for="cfg-release-time">Expected Release Time (Portal Local Time)</label>
+                  <input type="text" class="form-control" id="cfg-release-time" value="10:00">
+                </div>
+                <div class="form-group">
+                  <label for="cfg-release-tz">Portal Timezone</label>
+                  <input type="text" class="form-control" id="cfg-release-tz" value="UTC+01:00 (CET)">
+                </div>
+                <div class="form-group">
+                  <label for="cfg-concurrency">Max Concurrency Browser Contexts</label>
+                  <input type="number" class="form-control" id="cfg-concurrency" min="1" max="5" value="2">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Monitoring Parameters</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 5: MULTI-CLIENT SESSIONS ================= -->
+        <section class="view-panel" id="view-sessions">
+          <div class="card" style="margin-bottom: 1.25rem; border-left: 4px solid #2563eb; background: #ffffff;">
+            <div class="card-head" style="align-items: center; justify-content: space-between;">
+              <div>
+                <h3 style="display: flex; align-items: center; gap: 0.5rem; color: #1e293b;">
+                  <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  GVC Portal Master Login Credentials Vault
+                </h3>
+                <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.85rem;">
+                  Save default GVC Portal login credentials here. Per-client credentials configured on individual client profiles override this default when launched.
+                </p>
+              </div>
+              <div id="vault-status-badge">
+                <span class="tag">Checking credentials...</span>
+              </div>
+            </div>
+            <div class="card-form-body">
+              <form id="vault-credentials-form" class="vault-form-row">
+                <div class="vault-field">
+                  <label for="vault-input-username">GVC Portal Username / Email *</label>
+                  <input type="text" id="vault-input-username" class="form-control" placeholder="e.g. applicant@example.com">
+                </div>
+                <div class="vault-field">
+                  <div class="vault-pass-header">
+                    <label for="vault-input-password">GVC Portal Password *</label>
+                    <span id="vault-toggle-pass-btn" role="button" tabindex="0" class="toggle-pass-link">👁 Show Password</span>
+                  </div>
+                  <input type="password" id="vault-input-password" class="form-control" placeholder="Enter portal password">
+                </div>
+                <div class="vault-actions">
+                  <button type="button" class="btn btn-primary" id="vault-save-btn">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Save &amp; Encrypt Login
+                  </button>
+                  <button type="button" class="btn btn-success" id="vault-launch-btn" style="background: #16a34a; border-color: #15803d; color: white; font-weight: 600;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Launch GVC Portal Now
+                  </button>
+                  <button type="button" class="btn btn-primary" id="vault-autofill-btn" style="background: #2563eb; border-color: #1d4ed8; color: white; font-weight: 600;" title="Autofill active client details into open portal form">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    ⚡ Auto-Fill Active Client
+                  </button>
+                  <button type="button" class="btn btn-outline" id="vault-delete-btn" style="display: none;">
+                    Clear Saved
+                  </button>
+                </div>
+              </form>
+              <div id="vault-feedback-msg" style="margin-top: 0.75rem; font-size: 0.85rem; font-weight: 600; display: none; padding: 0.5rem 0.75rem; border-radius: 6px;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 1.25rem; border-left: 4px solid #059669; background: #ffffff;">
+            <div class="card-head" style="align-items: center; justify-content: space-between;">
+              <div>
+                <h3 style="display: flex; align-items: center; gap: 0.5rem; color: #1e293b;">
+                  <svg width="20" height="20" fill="none" stroke="#059669" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                  Pakistan Residential Proxy Gateway (Chrome &amp; Isolated Sessions)
+                </h3>
+                <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.85rem;">
+                  Dedicated Pakistan residential sticky proxy (<code>pk.decodo.com:10001-19999</code>) for Chrome tabs and isolated client browsers.
+                </p>
+              </div>
+              <div id="proxy-gateway-badge">
+                <span class="tag tag-warn">Checking Proxy...</span>
+              </div>
+            </div>
+            <div class="card-form-body">
+              <div class="proxy-quick-row">
+                <input type="text" id="proxy-quick-paste" class="form-control" placeholder="Optional Quick Paste: host:port:username:password or http://user:pass@host:port">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-proxy-parse">Parse String</button>
+              </div>
+
+              <form id="proxy-gateway-form" class="proxy-form-grid">
+                <div class="proxy-field">
+                  <label for="proxy-host">Proxy Host *</label>
+                  <input type="text" id="proxy-host" class="form-control" value="pk.decodo.com" placeholder="pk.decodo.com">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-port">Port * (Sticky Port 10001-19999)</label>
+                  <input type="number" id="proxy-port" class="form-control" value="10001" min="1" max="65535" placeholder="10001">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-country">Country Code (Pakistan Only)</label>
+                  <input type="text" id="proxy-country" class="form-control" value="pk" readonly title="Sirf Pakistan (PK) IPs allowed hain">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-city">Region / City</label>
+                  <input type="text" id="proxy-city" class="form-control" value="pakistan" placeholder="pakistan">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-sticky-min">Sticky Duration (Min)</label>
+                  <input type="number" id="proxy-sticky-min" class="form-control" value="10" min="0" max="1440" placeholder="10">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-username">Proxy Username *</label>
+                  <input type="text" id="proxy-username" class="form-control" placeholder="e.g. proxy_username">
+                </div>
+                <div class="proxy-field">
+                  <div class="vault-pass-header">
+                    <label for="proxy-password">Proxy Password *</label>
+                    <span id="proxy-toggle-pass-btn" role="button" tabindex="0" class="toggle-pass-link">👁 Show</span>
+                  </div>
+                  <input type="password" id="proxy-password" class="form-control" placeholder="Enter proxy password (saved if blank)">
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-routing-mode">Chrome Routing Scope</label>
+                  <select id="proxy-routing-mode" class="form-control">
+                    <option value="all">All Browser Traffic (Consistent IP + Captcha)</option>
+                    <option value="vfs_only">VFS Japan Portal &amp; IP Checkers Only (Save Data)</option>
+                  </select>
+                </div>
+                <div class="proxy-field">
+                  <label for="proxy-target-client">Apply to Backend Client Session</label>
+                  <select id="proxy-target-client" class="form-control">
+                    <option value="__ALL_READY__">All Ready Clients</option>
+                  </select>
+                </div>
+              </form>
+
+              <div class="proxy-actions-bar">
+                <button type="button" class="btn btn-success btn-sm" id="btn-proxy-enable" style="background:#059669; border-color:#047857; color:#fff;">Save &amp; Enable Chrome Proxy</button>
+                <button type="button" class="btn btn-outline btn-sm text-rose" id="btn-proxy-disable">Turn OFF Chrome Proxy</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-proxy-save-backend">Save to Isolated Client(s)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-proxy-rotate">🔄 Rotate Pakistan IP</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-proxy-test-ip">🧪 Test Chrome IP</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-proxy-test-backend">🧪 Test Isolated Client</button>
+              </div>
+
+              <div id="proxy-feedback-msg" class="proxy-feedback-banner" style="display:none;"></div>
+              <div id="proxy-clients-status" class="proxy-clients-strip"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Multi-Client Browser Session Manager</h3>
+                <p class="muted">Each client operates in a dedicated, isolated browser context with zero cross-client token bleed</p>
+              </div>
+              <span class="tag tag-info">Max Concurrency: 2 Active Browsers</span>
+            </div>
+
+            <div class="sessions-grid" id="sessions-card-grid"></div>
+          </div>
+
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-head">
+              <div>
+                <h3>Live Session Monitoring &amp; Control Table</h3>
+                <p class="muted">Real-time status tracking: Pause, Resume, Retry, or Inspect any client session</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-sessions">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                Refresh Sessions
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table mobile-card-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Session ID</th>
+                    <th>PK IP / Proxy</th>
+                    <th>Current Step</th>
+                    <th>Status</th>
+                    <th>Last Activity</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="session-table-tbody">
+                  <tr><td colspan="7" class="text-center muted">Loading live session status...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 6: OTP VERIFICATION CENTER ================= -->
+        <section class="view-panel" id="view-otp">
+          <div class="card" style="margin-bottom: 1.25rem; border-left: 4px solid #059669;">
+            <div class="card-head">
+              <div>
+                <h3>📱 Android SIM OTP Auto-Fetch (Webhook)</h3>
+                <p class="muted">Android SMS Forwarder / MacroDroid mein yeh URL lagayein — SIM par GVC OTP aate hi bot khud fetch aur submit karega</p>
+              </div>
+              <span class="tag tag-info" id="otp-webhook-latest-badge">No SIM OTP yet</span>
+            </div>
+            <div class="card-form-body">
+              <div class="inline-input-row" style="margin-bottom: 0.65rem;">
+                <input type="text" class="form-control" id="otp-webhook-url-input" readonly value="Loading..." style="flex:1;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-copy-otp-webhook">Copy Webhook URL</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-rotate-otp-webhook">🔄 Rotate Token</button>
+              </div>
+              <p class="muted" style="font-size: 0.78rem;">
+                <strong>SMS Forwarder / MacroDroid Setup:</strong> Method <code>POST</code> • Content-Type <code>application/json</code> • Body: <code>{"message": "%msg%"}</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Secure OTP Verification Queue</h3>
+                <p class="muted">Human-in-the-loop: Enter the one-time code received by the client to proceed with their authorized submission</p>
+              </div>
+              <span class="tag tag-warn">Zero Plaintext Logging • 5-min Expiration</span>
+            </div>
+
+            <div class="otp-queue-container" id="otp-queue-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 7: DOCUMENT VAULT ================= -->
+        <section class="view-panel" id="view-documents">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Encrypted Client Document Center</h3>
+                <p class="muted">Organized passport scans, photos, visa forms, and bank proofs</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-open-upload-doc">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Upload Document
+              </button>
+            </div>
+
+            <div class="doc-checklist-summary">
+              <div class="checklist-pill valid">✔ Passport Scans</div>
+              <div class="checklist-pill valid">✔ Biometric Photographs</div>
+              <div class="checklist-pill valid">✔ Visa Application Form</div>
+              <div class="checklist-pill valid">✔ 6-Month Bank Statement</div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Doc ID</th>
+                    <th>Client Name</th>
+                    <th>Document Type</th>
+                    <th>File Name</th>
+                    <th>File Size</th>
+                    <th>Status</th>
+                    <th>Uploaded At</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="documents-table-tbody">
+                  <tr><td colspan="8" class="text-center muted">Loading documents...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 8: ACTIVITY & AUDIT LOGS ================= -->
+        <section class="view-panel" id="view-audit">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Platform Activity &amp; Audit History</h3>
+                <p class="muted">Complete chronological audit trail of all administrator actions and session transitions</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-audit">Refresh Logs</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Action</th>
+                    <th>Client Reference</th>
+                    <th>Administrator Role</th>
+                    <th>Redacted Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-tbody">
+                  <tr><td colspan="5" class="text-center muted">Loading audit trail...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 9: SETTINGS & PERMISSIONS ================= -->
+        <section class="view-panel" id="view-settings">
+          <div id="settings-lock-gate" class="card" style="max-width: 460px; margin: 1.5rem auto;">
+            <div class="card-head">
+              <div>
+                <h3>🔒 Settings Locked</h3>
+                <p class="muted">Settings aur IP configuration dekhne ke liye Settings Password dalein</p>
+              </div>
+            </div>
+            <form id="settings-lock-form" style="padding: 1rem 1.25rem 1.25rem;">
+              <div class="form-group">
+                <label for="settings-lock-pass">Settings Password *</label>
+                <input type="password" id="settings-lock-pass" class="form-control" required placeholder="Enter settings password">
+              </div>
+              <div id="settings-lock-error" class="form-feedback-banner error" style="display:none; margin-bottom:0.75rem;"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">🔓 Unlock Settings</button>
+            </form>
+          </div>
+
+          <div id="settings-protected-content" style="display:none;">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-settings-lock-tab">🔒 Lock Settings Tab</button>
+            </div>
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🌐 Backend Server Connection (Local / Cloudflare)</h3>
+                  <p class="muted">Local PC par <code>http://127.0.0.1:8765</code> rakhein, ya kisi doosre PC se connect karne ke liye Cloudflare Tunnel URL dalein</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="settings-api-base-url">Server URL *</label>
+                <input type="url" id="settings-api-base-url" class="form-control" placeholder="http://127.0.0.1:8765 or https://your-tunnel.trycloudflare.com">
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btn-save-api-base">💾 Save & Connect</button>
+                <button type="button" class="btn btn-outline" id="btn-reset-api-base">🏠 Reset to Local (127.0.0.1:8765)</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>📧 Paid User 48h One-Time Code & Email Alerts</h3>
+                  <p class="muted">Har 48 ghante (ya 1-time use ke baad) naya code auto-generate ho kar aapke email par aayega</p>
+                </div>
+                <span class="badge-pill" id="webapp-code-badge">Loading...</span>
+              </div>
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <div>
+                  <div class="muted" style="font-size:0.75rem;">Active One-Time Webapp Code</div>
+                  <strong id="webapp-active-code-display" style="font-size:1.15rem; letter-spacing:0.08em; color:#0f172a;">—</strong>
+                  <div id="webapp-email-status" class="muted" style="font-size:0.74rem; margin-top:0.2rem;"></div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-rotate-webapp-code">🔄 Rotate & Email Now</button>
+              </div>
+              <form id="smtp-config-form">
+                <div class="form-group">
+                  <label for="smtp-owner-email">Your Notification Email (Jahan Code Milega) *</label>
+                  <input type="email" id="smtp-owner-email" class="form-control" required value="saninabbas@gmail.com" placeholder="saninabbas@gmail.com">
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="smtp-host">SMTP Host</label>
+                    <input type="text" id="smtp-host" class="form-control" value="smtp.gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="smtp-port">SMTP Port</label>
+                    <input type="number" id="smtp-port" class="form-control" value="587">
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="smtp-user">SMTP Username (Gmail)</label>
+                    <input type="text" id="smtp-user" class="form-control" value="saninabbas@gmail.com" placeholder="saninabbas@gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="smtp-pass">Gmail App Password</label>
+                    <input type="password" id="smtp-pass" class="form-control" placeholder="16-char Google App Password">
+                  </div>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" id="btn-save-smtp">💾 Save & Send Test Code</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Decodo Residential Proxy Control (ON / OFF)</h3>
+                  <p class="muted">
+                    Agar Decodo unpaid ho ya websites (HTTP 407) na khul rahi hon to yahan se Proxy OFF karein.
+                    <strong>dashboard.decodo.com</strong> hamesha direct open rehta hai.
+                  </p>
+                </div>
+                <div id="settings-proxy-status-badge">
+                  <span class="tag tag-info">Checking Proxy...</span>
+                </div>
+              </div>
+
+              <div class="settings-item">
+                <div>
+                  <strong>Chrome Browser Proxy (Master Switch)</strong>
+                  <p class="muted">OFF = Normal Direct Internet (all websites open). ON = Route through Decodo Pakistan IP.</p>
+                </div>
+                <div class="settings-proxy-controls">
+                  <label class="toggle-switch" title="Turn Chrome Decodo Proxy ON / OFF">
+                    <input type="checkbox" id="settings-chrome-proxy-toggle">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button type="button" class="btn btn-success btn-sm" id="btn-settings-proxy-on" style="background:#059669; border-color:#047857; color:#fff;">Turn ON</button>
+                  <button type="button" class="btn btn-outline btn-sm text-rose" id="btn-settings-proxy-off">Turn OFF (Direct Internet)</button>
+                </div>
+              </div>
+
+              <div class="settings-item">
+                <div>
+                  <strong>Chrome Proxy Website Scope</strong>
+                  <p class="muted">Use <em>VFS Japan Portal Only</em> so Google, YouTube, and Decodo Dashboard stay direct even when Proxy is ON.</p>
+                </div>
+                <select id="settings-proxy-routing" class="form-control settings-url-input">
+                  <option value="vfs_only">VFS Japan Portal Only (Safe — Other sites direct)</option>
+                  <option value="all">All Websites (dashboard.decodo.com bypassed)</option>
+                </select>
+              </div>
+
+              <div class="settings-item">
+                <div>
+                  <strong>Isolated Playwright Sessions Proxy (Backend)</strong>
+                  <p class="muted">Keep OFF if Decodo subscription/payment is pending so backend browser sessions open cleanly without HTTP 407.</p>
+                </div>
+                <div class="settings-proxy-controls">
+                  <label class="toggle-switch" title="Turn Backend Isolated Session Proxy ON / OFF">
+                    <input type="checkbox" id="settings-backend-proxy-toggle">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span id="settings-backend-proxy-state" class="tag">OFF (Direct)</span>
+                </div>
+              </div>
+
+              <div class="settings-proxy-actions">
+                <a class="btn btn-primary btn-sm" href="https://dashboard.decodo.com/" target="_blank" rel="noopener noreferrer">Open Decodo Dashboard (dashboard.decodo.com) ↗</a>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-settings-proxy-test">🧪 Test Live Proxy IP</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-settings-goto-sessions">⚙ Edit Decodo Host / Port / Credentials</button>
+              </div>
+
+              <div id="settings-proxy-feedback" class="proxy-feedback-banner" style="display:none; margin: 0 1.5rem 1.25rem;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🔒 Admin Panel Password &amp; Lock</h3>
+                  <p class="muted">Protect Web Dashboard / Mobile / Cloudflare access; change your admin password anytime</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <span class="tag tag-info" id="admin-auth-badge">Checking...</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-admin-lock-now">🔒 Lock Web Panel</button>
+                </div>
+              </div>
+              <div class="settings-item">
+                <div>
+                  <strong>Require Admin Password on Web Open</strong>
+                  <p class="muted">Dashboard lock ON/OFF karein aur neeche se password change karein</p>
+                </div>
+                <label style="display:flex; align-items:center; gap:0.45rem; cursor:pointer; font-weight:600;">
+                  <input type="checkbox" id="settings-admin-auth-toggle" style="width:18px; height:18px; cursor:pointer;">
+                  <span>Enabled</span>
+                </label>
+              </div>
+              <div class="card-form-body">
+                <form id="admin-change-password-form">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="admin-current-pass">Current Password *</label>
+                      <input type="password" id="admin-current-pass" class="form-control" required placeholder="Current password">
+                    </div>
+                    <div class="form-group">
+                      <label for="admin-new-pass">New Password (min 4 chars) *</label>
+                      <input type="password" id="admin-new-pass" class="form-control" required minlength="4" placeholder="New password">
+                    </div>
+                    <div class="form-group">
+                      <label for="admin-confirm-pass">Confirm New Password *</label>
+                      <input type="password" id="admin-confirm-pass" class="form-control" required minlength="4" placeholder="Confirm password">
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary btn-sm">🔑 Change Admin Password</button>
+                    <span id="admin-pass-feedback" class="muted" style="font-size:0.82rem;"></span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🛡️ Extension Access Code (48h Auto-Logout)</h3>
+                  <p class="muted">Extension chalane ke liye code zaroori hai; session 48 ghante baad auto-expire ho jata hai</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <span class="tag tag-info" id="ext-session-badge">48h Session</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-ext-lock-now">🔒 Lock Extension Now</button>
+                </div>
+              </div>
+              <div class="card-form-body">
+                <form id="ext-change-code-form">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="ext-current-code">Current Access Code *</label>
+                      <input type="password" id="ext-current-code" class="form-control" required placeholder="Current access code">
+                    </div>
+                    <div class="form-group">
+                      <label for="ext-new-code">New Code (min 4 chars) *</label>
+                      <input type="password" id="ext-new-code" class="form-control" required minlength="4" placeholder="New code">
+                    </div>
+                    <div class="form-group">
+                      <label for="ext-confirm-code">Confirm New Code *</label>
+                      <input type="password" id="ext-confirm-code" class="form-control" required minlength="4" placeholder="Confirm code">
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary btn-sm">🔑 Change Extension Code</button>
+                    <span id="ext-code-feedback" class="muted" style="font-size:0.82rem;"></span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🔐 Settings Tab Password</h3>
+                  <p class="muted">Settings page kholne ka password yahan se change karein</p>
+                </div>
+              </div>
+              <div class="card-form-body">
+                <form id="settings-change-pass-form">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="settings-current-pass">Current Settings Password *</label>
+                      <input type="password" id="settings-current-pass" class="form-control" required placeholder="Current settings password">
+                    </div>
+                    <div class="form-group">
+                      <label for="settings-new-pass">New Password (min 4 chars) *</label>
+                      <input type="password" id="settings-new-pass" class="form-control" required minlength="4" placeholder="New password">
+                    </div>
+                    <div class="form-group">
+                      <label for="settings-confirm-pass">Confirm New Password *</label>
+                      <input type="password" id="settings-confirm-pass" class="form-control" required minlength="4" placeholder="Confirm password">
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary btn-sm">🔑 Change Settings Password</button>
+                    <span id="settings-pass-feedback" class="muted" style="font-size:0.82rem;"></span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>API &amp; External Integrations</h3>
+                  <p class="muted">Attach 2Captcha API key, solver adapters, and portal connection settings</p>
+                </div>
+                <div id="settings-api-badge">
+                  <span class="tag">Checking...</span>
+                </div>
+              </div>
+              <div class="card-form-body">
+                <form id="api-settings-form">
+                  <div class="form-group">
+                    <label for="input-2captcha-key">2Captcha API Key (Optional Testing Adapter)</label>
+                    <div class="inline-input-row">
+                      <input type="password" id="input-2captcha-key" class="form-control" placeholder="Enter 2Captcha API Key" style="flex: 1;">
+                      <button type="submit" class="btn btn-primary btn-sm">Save Key</button>
+                    </div>
+                    <p class="muted" style="font-size: 0.75rem; margin-top: 0.35rem;">
+                      Third-party visa portals deploy Cloudflare &amp; reCAPTCHA Enterprise bot checks. For live booking, the Human-in-the-Loop manual checkpoint is active and recommended to prevent IP bans.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Platform Environment &amp; URLs</h3>
+                  <p class="muted">Portal endpoints and encryption keys</p>
+                </div>
+              </div>
+              <div class="settings-item">
+                <div>
+                  <strong>Official Visa Portal Base URL</strong>
+                  <p class="muted">Target portal endpoint for browser automation</p>
+                </div>
+                <input type="text" class="form-control settings-url-input" value="https://visa.vfsglobal.com/pak/en/jpn/login" readonly>
+              </div>
+              <div class="settings-item">
+                <div>
+                  <strong>Fernet Data Encryption</strong>
+                  <p class="muted">AES-128-CBC encryption active for stored client profiles &amp; credentials</p>
+                </div>
+                <span class="tag tag-success">ACTIVE &amp; SECURE</span>
+              </div>
+              <div class="settings-item">
+                <div>
+                  <strong>Browser Automation Channel</strong>
+                  <p class="muted">Playwright browser engine</p>
+                </div>
+                <span class="tag tag-info">Google Chrome (System Channel)</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>User Roles &amp; Access Permissions</h3>
+                  <p class="muted">Role-based governance</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Role</th><th>Access Level</th><th>Permissions</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Senior Administrator</strong></td>
+                      <td><span class="tag tag-accent">Full Access</span></td>
+                      <td>Manage clients, initiate browser sessions, enter OTPs, export CSV</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Operations Assistant</strong></td>
+                      <td><span class="tag tag-info">Standard</span></td>
+                      <td>View clients, assist form review, document upload</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Auditor</strong></td>
+                      <td><span class="tag">Read-only</span></td>
+                      <td>Inspect audit logs and reports without write permissions</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT CLIENT ================= -->
+  <div class="modal-overlay" id="client-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="client-modal-title">Register New Client</h3>
+        <button type="button" class="modal-close-btn" id="client-modal-close-btn">×</button>
+      </div>
+      <form id="client-form" novalidate>
+        <input type="hidden" id="form-client-id">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="form-fullname">Full Legal Name (as in passport) *</label>
+            <input type="text" class="form-control" id="form-fullname" required minlength="2" maxlength="150" placeholder="e.g. Tariq Mahmood">
+          </div>
+          <div class="form-group">
+            <label for="form-passport">Passport Number *</label>
+            <input type="text" class="form-control" id="form-passport" required minlength="3" maxlength="30" placeholder="e.g. PK8923410">
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="form-passport-expiry">Passport Expiry Date *</label>
+            <input type="date" class="form-control" id="form-passport-expiry" required>
+          </div>
+          <div class="form-group">
+            <label for="form-dob">Date of Birth *</label>
+            <input type="date" class="form-control" id="form-dob" required>
+          </div>
+          <div class="form-group">
+            <label for="form-nationality">Nationality *</label>
+            <input type="text" class="form-control" id="form-nationality" required value="Pakistan">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="form-email">Contact Email *</label>
+            <input type="email" class="form-control" id="form-email" required placeholder="client@example.com">
+          </div>
+          <div class="form-group">
+            <label for="form-phone">Contact Phone (with country code) *</label>
+            <input type="tel" class="form-control" id="form-phone" required placeholder="+92 300 1234567">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="form-category">Visa Category *</label>
+            <select class="form-control" id="form-category" required>
+              <option value="Temporary Visitor - Tourism (Sightseeing)">Temporary Visitor - Tourism (Sightseeing)</option>
+              <option value="Temporary Visitor - Visiting Relatives / Friends">Temporary Visitor - Visiting Relatives / Friends</option>
+              <option value="Temporary Visitor - Business">Temporary Visitor - Business</option>
+              <option value="Long-Term Stay (COE) - Work / Employment">Long-Term Stay (COE) - Work / Employment</option>
+              <option value="Long-Term Stay (COE) - Student">Long-Term Stay (COE) - Student</option>
+              <option value="Long-Term Stay (COE) - Dependent / Spouse / Family">Long-Term Stay (COE) - Dependent / Spouse / Family</option>
+              <option value="Long-Term Stay (COE) - Other">Long-Term Stay (COE) - Other</option>
+              <option value="Transit Visa">Transit Visa</option>
+              <option value="Official / Diplomatic">Official / Diplomatic</option>
+              <option value="Medical Stay">Medical Stay</option>
+              <option value="Premium Lounge (optional service at an additional charge)">Premium Lounge (optional service at an additional charge)</option>
+              <option value="Prime Time (optional service at an additional charge)">Prime Time (optional service at an additional charge)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-app-ref">Application Reference (Optional)</label>
+            <input type="text" class="form-control" id="form-app-ref" placeholder="e.g. GVC-ISB-2026-9011">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="form-target-month">Target Booking Month / Date (Auto-Pick) *</label>
+            <select class="form-control" id="form-target-month">
+              <option value="2026-12">December 2026 (Auto-Pick First Available Date)</option>
+              <option value="2027-01">January 2027 (Auto-Pick First Available Date)</option>
+              <option value="2027-02">February 2027 (Auto-Pick First Available Date)</option>
+              <option value="2027-03">March 2027 (Auto-Pick First Available Date)</option>
+              <option value="ANY_MONTH">⚡ Any Upcoming Month (Fastest Slot)</option>
+              <option value="SPECIFIC_DATE">Specific Exact Date...</option>
+            </select>
+            <input type="date" class="form-control" id="form-pref-date" style="margin-top:0.35rem; display:none;">
+            <span class="muted" style="font-size:0.75rem;">Select target month or exact preferred booking date.</span>
+          </div>
+          <div class="form-group">
+            <label for="form-pref-time">Preferred Time Slot *</label>
+            <select class="form-control" id="form-pref-time">
+              <option value="ANY">⚡ Any Available Slot (Auto-pick whatever is open)</option>
+              <option value="Morning (09:00 - 11:30)">Morning (09:00 - 11:30)</option>
+              <option value="Morning (09:00 - 12:00)">Morning (09:00 - 12:00)</option>
+              <option value="Afternoon (12:30 - 15:00)">Afternoon (12:30 - 15:00)</option>
+            </select>
+            <span class="muted" style="font-size:0.75rem;">Open slots matching this preference are prioritized.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-app-status">Application Status</label>
+          <select class="form-control" id="form-app-status">
+            <option value="Ready">Ready</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Draft">Draft</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+          </select>
+        </div>
+
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem;">
+          <div style="font-weight: 700; color: #166534; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            GVC Portal Login Credentials for this Client
+          </div>
+          <p class="muted" style="font-size: 0.8rem; margin-bottom: 0.75rem;">Save this client's GVC Portal login username and password here so Launch injects their own account.</p>
+          <div class="form-row-2">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="form-portal-username">GVC Username or E-mail</label>
+              <input type="text" class="form-control" id="form-portal-username" placeholder="e.g. client.portal.user">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="form-portal-password">GVC Portal Password</label>
+              <div style="position: relative;">
+                <input type="password" class="form-control" id="form-portal-password" placeholder="Enter portal password">
+                <button type="button" id="btn-toggle-client-pass" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 0.8rem; color: #64748b;" title="Show/Hide Password">👁</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-notes">Internal Case Notes</label>
+          <textarea class="form-control" id="form-notes" rows="2" placeholder="Bank statement verified, sponsor letter attached..."></textarea>
+        </div>
+
+        <div id="client-form-feedback" class="form-feedback-banner" role="alert" style="display:none;"></div>
+
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="btn btn-outline" id="btn-cancel-client-modal">Cancel</button>
+          <div class="modal-footer-actions">
+            <button type="submit" class="btn btn-outline" id="btn-save-client">💾 Save Profile</button>
+            <button type="button" class="btn btn-primary" id="btn-save-and-launch-client" style="background: #16a34a; border-color: #15803d; color: white; font-weight: 700;" title="Save client and immediately launch GVC Portal with these credentials">
+              🚀 Save &amp; Launch Auto-Book
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CLIENT 360 DETAILS ================= -->
+  <div class="modal-overlay" id="client-detail-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="cd-fullname">Client Details</h3>
+          <p class="muted" id="cd-client-id">CLT-1001</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="cd-modal-close-btn">×</button>
+      </div>
+
+      <div class="client-detail-body">
+        <div class="cd-grid">
+          <div class="cd-item"><span class="cd-label">Passport</span><strong id="cd-passport">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Passport Expiry</span><strong id="cd-expiry">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Date of Birth</span><strong id="cd-dob">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Nationality</span><strong id="cd-nationality">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Email</span><strong id="cd-email">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Phone</span><strong id="cd-phone">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Visa Category</span><strong id="cd-category">--</strong></div>
+          <div class="cd-item"><span class="cd-label">Application Status</span><span id="cd-status-pill">--</span></div>
+        </div>
+
+        <div class="cd-section">
+          <h4>Required Documents Checklist</h4>
+          <div class="cd-docs-list" id="cd-docs-container"></div>
+        </div>
+
+        <div class="cd-section">
+          <h4>Internal Case Notes</h4>
+          <p class="cd-notes-text" id="cd-notes">--</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cd-modal-cancel-btn">Close</button>
+          <button type="button" class="btn btn-primary" id="cd-action-launch-btn">Launch GVC Portal for Client</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: UPLOAD DOCUMENT ================= -->
+  <div class="modal-overlay" id="upload-doc-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Upload Client Document</h3>
+        <button type="button" class="modal-close-btn" id="upload-modal-close-btn">×</button>
+      </div>
+      <form id="upload-doc-form">
+        <div class="form-group">
+          <label for="upload-client-select">Assign to Client *</label>
+          <select class="form-control" id="upload-client-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="upload-doc-type">Document Type *</label>
+          <select class="form-control" id="upload-doc-type" required>
+            <option value="Passport Scan">Passport Scan</option>
+            <option value="Photograph">Photograph</option>
+            <option value="Visa Application Form">Visa Application Form</option>
+            <option value="Bank Statement">Bank Statement</option>
+            <option value="Supporting Document">Supporting Document</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="upload-file-input">Select File (PDF, JPG, PNG - Max 10MB) *</label>
+          <input type="file" class="form-control" id="upload-file-input" required accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="upload-modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload &amp; Encrypt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SESSION INSPECTOR ================= -->
+  <div class="modal-overlay" id="inspect-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Session Inspector</h3>
+        <button type="button" class="modal-close-btn" id="inspect-modal-close-btn">×</button>
+      </div>
+      <div class="client-detail-body" id="inspect-modal-body"></div>
+      <div class="modal-footer" style="padding: 1rem 1.75rem; margin-top: 0;">
+        <button type="button" class="btn btn-outline" id="inspect-modal-cancel-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LAUNCH & AUTO-FILL ASSIST ================= -->
+  <div class="modal-overlay" id="launch-assist-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="la-title">🚀 Launch GVC Portal</h3>
+          <p class="muted" id="la-subtitle">1-Tap Copy Credentials &amp; Client Data</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="launch-assist-close-btn">×</button>
+      </div>
+      <div class="client-detail-body">
+        <div id="la-fields-grid" class="cd-grid" style="margin-bottom: 1rem;"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="launch-assist-cancel-btn">Close</button>
+          <button type="button" class="btn btn-primary" id="la-pc-autofill-btn">🤖 Auto-Fill on PC (Playwright)</button>
+          <a class="btn btn-primary" id="la-open-portal-btn" href="https://visa.vfsglobal.com/pak/en/jpn/login" target="_blank" rel="noopener noreferrer" style="background:#16a34a; border-color:#15803d; color:#fff; text-decoration:none;">🌐 Open VFS Japan Portal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY: EXTENSION ACCESS CODE LOCK ================= -->
+  <div class="modal-overlay" id="ext-login-overlay" style="z-index: 9999; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(6px);">
+    <div class="modal-card" style="max-width: 410px;">
+      <div class="modal-head">
+        <div>
+          <h3>🛡️ Extension Access Code</h3>
+          <p class="muted">48-hour session lock — enter code to run GVC Extension</p>
+        </div>
+      </div>
+      <form id="ext-login-form" style="padding: 1.25rem;">
+        <div class="form-group">
+          <label for="ext-login-api-url">Backend Server URL (Local or Cloudflare)</label>
+          <input type="url" id="ext-login-api-url" class="form-control" placeholder="http://127.0.0.1:8765">
+        </div>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <label for="ext-login-code" style="margin:0;">Access Code *</label>
+            <span role="button" tabindex="0" id="ext-login-toggle-pass" style="font-size:0.78rem; color:#2563eb; cursor:pointer; font-weight:600;">👁 Show</span>
+          </div>
+          <input type="password" id="ext-login-code" class="form-control" required placeholder="Enter access code (default: admin1234)">
+        </div>
+        <div id="ext-login-error" class="form-feedback-banner error" style="display:none; margin-bottom:0.75rem;"></div>
+        <button type="submit" class="btn btn-primary" id="ext-login-submit-btn" style="width:100%; justify-content:center;">🔓 Unlock Extension (48h)</button>
+        <p class="muted" style="font-size:0.76rem; margin-top:0.75rem; text-align:center;">
+          48 ghante baad auto-logout ho jayega. Settings se code change kar sakte hain.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
